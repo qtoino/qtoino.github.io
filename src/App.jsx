@@ -1,5 +1,5 @@
 import React from 'react';
-import { HashRouter as Router, Routes, Route, NavLink, useLocation } from 'react-router-dom';
+import { HashRouter as Router, Routes, Route, NavLink, Navigate, useLocation } from 'react-router-dom';
 import { FaLinkedin, FaGithub } from 'react-icons/fa';
 import Home from './pages/Home';
 import About from './pages/About';
@@ -73,6 +73,7 @@ const App = () => {
         <Route path="/about" element={<MainLayout><About /></MainLayout>} />
         <Route path="/projects" element={<MainLayout><Projects /></MainLayout>} />
         <Route path="/contact" element={<MainLayout><Contact /></MainLayout>} />
+        <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
     </Router>
   );
